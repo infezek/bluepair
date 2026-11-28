@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag like v1.2.0 to build BluePair-1.2.0.dmg and publish it as a GitHub Release.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without the leading v (e.g. 1.2.0). Creates tag v<version>."
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: v
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version: $VERSION (expected X.Y.Z)"; exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build DMG
+        env:
+          APP_VERSION: ${{ steps.v.outputs.version }}
+          APP_BUILD: ${{ github.run_number }}
+        run: ./make-dmg.sh
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DMG="build/BluePair-${{ steps.v.outputs.version }}.dmg"
+          gh release create "${{ steps.v.outputs.tag }}" "$DMG" "$DMG.sha256" \
+            --target "${{ github.sha }}" \
+            --title "BluePair ${{ steps.v.outputs.version }}" \
+            --generate-notes
