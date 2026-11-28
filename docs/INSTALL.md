@@ -2,6 +2,22 @@
 
 Requisito: macOS 14 (Sonoma) ou mais novo, Apple Silicon ou Intel.
 
+## Jeito fácil (1 comando)
+
+Abra o **Terminal** e cole:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/infezek/bluepair/main/install.sh | bash
+```
+
+O script baixa a última release, confere o checksum, fecha o BluePair se estiver aberto, instala em `/Applications` e abre o app. Não aparece o aviso de "desenvolvedor não identificado". O mesmo comando serve para **atualizar**.
+
+Versão específica: `curl -fsSL https://raw.githubusercontent.com/infezek/bluepair/main/install.sh | bash -s -- 1.0.0`
+
+Depois, pule para o passo [4. Permissões](#4-permissões).
+
+## Jeito manual (pelo .dmg)
+
 ## 1. Baixar
 
 Na página **Releases** do repositório no GitHub, baixe o `BluePair-X.Y.Z.dmg` da versão mais recente.
@@ -58,7 +74,7 @@ Opcional: no menu, ligue **Abrir ao iniciar sessão** para ele iniciar com o Mac
 
 ## 5. Atualizar
 
-Baixe o `.dmg` novo e repita os passos 2 e 3 (substitua quando o Finder perguntar). Antes, saia do app pelo menu → **Sair do BluePair**.
+Rode de novo o comando do [jeito fácil](#jeito-fácil-1-comando), ou baixe o `.dmg` novo e repita os passos 2 e 3 (substitua quando o Finder perguntar). Antes, saia do app pelo menu → **Sair do BluePair**.
 
 Como o app é assinado ad-hoc, a assinatura muda a cada versão e o macOS pode tratar como app novo:
 - se o Bluetooth não funcionar, confira **Privacidade e Segurança → Bluetooth**;

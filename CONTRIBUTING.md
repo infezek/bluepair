@@ -1,6 +1,6 @@
 # Fluxo de git
 
-Modelo: **GitHub Flow + tags semânticas**. Uma única branch longa (`main`), sempre compilável; todo trabalho entra por branch curta + Pull Request; releases saem de tags.
+Modelo: **GitHub Flow + tags semânticas**. Uma única branch longa (`main`), sempre compilável; todo trabalho entra por branch curta + Pull Request; releases são geradas automaticamente a cada merge.
 
 ```
 main ──●──────●──────────●────────●──▶

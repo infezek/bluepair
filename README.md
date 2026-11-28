@@ -2,7 +2,13 @@
 
 App de barra de menus para macOS que encontra mouses e teclados Bluetooth por perto e pareia com um clique.
 
-- **Instalar no MacBook:** [docs/INSTALL.md](docs/INSTALL.md)
+## Instalar
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/infezek/bluepair/main/install.sh | bash
+```
+
+- **Guia completo de instalação:** [docs/INSTALL.md](docs/INSTALL.md)
 - **Fluxo de git e releases:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Requisitos
