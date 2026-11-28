@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check translations
+        run: ./scripts/check-l10n.sh
+
       - name: Build release binary
         run: swift build -c release
 

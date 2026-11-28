@@ -7,9 +7,9 @@ enum RangeSetting: Int, CaseIterable, Identifiable {
     var id: Int { rawValue }
     var label: String {
         switch self {
-        case .near: return "Bem perto (-60 dBm)"
-        case .normal: return "Normal (-70 dBm)"
-        case .far: return "Longe (-85 dBm)"
+        case .near: return L10n.Range.near
+        case .normal: return L10n.Range.normal
+        case .far: return L10n.Range.far
         }
     }
 }
@@ -27,7 +27,7 @@ final class AppModel: ObservableObject {
     @Published var corner: PopupCorner { didSet { defaults.set(corner.rawValue, forKey: "corner") } }
     @Published var launchAtLogin: Bool { didSet { setLaunchAtLogin(launchAtLogin) } }
     @Published private(set) var recent: [Device] = []
-    @Published private(set) var bluetoothState = "iniciando…"
+    @Published private(set) var bluetoothState: BluetoothState = .starting
     /// Accessibility granted → we can auto-press the macOS pairing alert.
     @Published private(set) var oneClickEnabled = AlertAccepter.isTrusted
 
@@ -73,8 +73,13 @@ final class AppModel: ObservableObject {
     }
 
     var statusText: String {
-        if bluetoothState != "ligado" { return "Bluetooth: \(bluetoothState)" }
-        return scanning ? "Procurando mouses e teclados…" : "Busca pausada"
+        switch bluetoothState {
+        case .on: return scanning ? L10n.Status.searching : L10n.Status.paused
+        case .starting: return L10n.Status.starting
+        case .off: return L10n.Status.poweredOff
+        case .unauthorized: return L10n.Status.unauthorized
+        case .unsupported: return L10n.Status.unsupported
+        }
     }
 
     // MARK: Scanning
@@ -221,7 +226,7 @@ final class AppModel: ObservableObject {
 
     func showTest() {
         NSLog("BluePair: showTest")
-        offer(Device(id: "test-\(UUID().uuidString)", transport: .test, name: "Mouse de teste",
+        offer(Device(id: "test-\(UUID().uuidString)", transport: .test, name: L10n.Device.testMouse,
                      kind: .mouse, rssi: -45))
     }
 

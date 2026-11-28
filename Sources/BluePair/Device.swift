@@ -5,10 +5,10 @@ enum DeviceKind: String {
 
     var label: String {
         switch self {
-        case .keyboard: return "Teclado"
-        case .mouse: return "Mouse"
-        case .combo: return "Teclado e mouse"
-        case .input: return "Dispositivo de entrada"
+        case .keyboard: return L10n.Kind.keyboard
+        case .mouse: return L10n.Kind.mouse
+        case .combo: return L10n.Kind.combo
+        case .input: return L10n.Kind.input
         }
     }
 
@@ -52,6 +52,14 @@ struct Device: Identifiable, Equatable {
     var rssi: Int
     var lastSeen: Date = Date()
 
-    var displayName: String { name ?? "\(kind.label) sem nome" }
+    var displayName: String {
+        if let name { return name }
+        switch kind {
+        case .keyboard: return L10n.Device.unnamedKeyboard
+        case .mouse: return L10n.Device.unnamedMouse
+        case .combo: return L10n.Device.unnamedCombo
+        case .input: return L10n.Device.unnamedInput
+        }
+    }
     var rssiKnown: Bool { rssi != 127 && rssi != 0 }
 }

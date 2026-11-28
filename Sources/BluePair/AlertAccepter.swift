@@ -20,7 +20,7 @@ enum Log {
 
 /// macOS only lets Apple-entitled processes answer BLE pairing requests programmatically
 /// ("programmatic pairing disabled" in bluetoothd), so it shows its own "pairing request" alert.
-/// Right after the user clicks "Conectar" in our popup, this presses the alert's connect button
+/// Right after the user clicks "Connect" in our popup, this presses the alert's connect button
 /// via the Accessibility API. It is armed only for a short window per pairing job.
 final class AlertAccepter {
     static var isTrusted: Bool { AXIsProcessTrusted() }

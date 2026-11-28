@@ -8,7 +8,7 @@ final class BLEScanner: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate
     static let hidService = CBUUID(string: "1812")
 
     var onDiscover: ((Device) -> Void)?
-    var onStateChange: ((String) -> Void)?
+    var onStateChange: ((BluetoothState) -> Void)?
 
     private var central: CBCentralManager!
     private var wantScan = false
@@ -51,12 +51,12 @@ final class BLEScanner: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate
     func centralManagerDidUpdateState(_ c: CBCentralManager) {
         switch c.state {
         case .poweredOn:
-            onStateChange?("ligado")
+            onStateChange?(.on)
             if wantScan { scan() }
-        case .poweredOff: onStateChange?("Bluetooth desligado")
-        case .unauthorized: onStateChange?("sem permissão de Bluetooth")
-        case .unsupported: onStateChange?("Bluetooth não suportado")
-        default: onStateChange?("iniciando…")
+        case .poweredOff: onStateChange?(.off)
+        case .unauthorized: onStateChange?(.unauthorized)
+        case .unsupported: onStateChange?(.unsupported)
+        default: onStateChange?(.starting)
         }
     }
 
@@ -100,7 +100,7 @@ final class BLEScanner: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate
     //
     // macOS shows its own "pairing request" alert unless some process acts as the pairing agent.
     // While a pairing job runs we register as CoreBluetooth's (private) CBPairingAgent delegate
-    // and auto-accept ONLY the peer the user clicked "Conectar" for. Anything else is rejected,
+    // and auto-accept ONLY the peer the user clicked "Connect" for. Anything else is rejected,
     // and the delegate is removed as soon as the job ends.
 
     private lazy var agent: PairingAgent? = {
@@ -252,17 +252,20 @@ private final class AgentDelegate: NSObject {
     }
 }
 
+/// Adapter state as shown in the menu (kept as an enum so logic never compares translated text).
+enum BluetoothState { case starting, on, off, unauthorized, unsupported }
+
 enum PairError: LocalizedError {
     case busy, notFound, timeout, connectFailed, disconnected, failed(Int32)
 
     var errorDescription: String? {
         switch self {
-        case .busy: return "Já existe um pareamento em andamento."
-        case .notFound: return "Dispositivo não está mais visível."
-        case .timeout: return "Tempo esgotado. Coloque o dispositivo em modo pareamento de novo."
-        case .connectFailed: return "Não foi possível conectar."
-        case .disconnected: return "O dispositivo desconectou durante o pareamento."
-        case .failed(let code): return String(format: "Pareamento falhou (0x%08x).", code)
+        case .busy: return L10n.Error.busy
+        case .notFound: return L10n.Error.notFound
+        case .timeout: return L10n.Error.timeout
+        case .connectFailed: return L10n.Error.connectFailed
+        case .disconnected: return L10n.Error.disconnected
+        case .failed(let code): return L10n.Error.failed(code)
         }
     }
 }

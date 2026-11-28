@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>BluePair</string>
 	<key>CFBundleExecutable</key>
@@ -10,6 +12,11 @@
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>dev.local.bluepair</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>pt</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>BluePair</string>
 	<key>CFBundlePackageType</key>
@@ -23,6 +30,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>O BluePair procura mouses e teclados Bluetooth próximos para parear com um clique.</string>
+	<string>BluePair looks for nearby Bluetooth mice and keyboards so you can pair them with one click.</string>
 </dict>
 </plist>

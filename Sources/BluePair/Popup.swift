@@ -4,7 +4,7 @@ import SwiftUI
 enum PopupCorner: String, CaseIterable, Identifiable {
     case bottomRight, topRight
     var id: String { rawValue }
-    var label: String { self == .bottomRight ? "Canto inferior direito" : "Canto superior direito" }
+    var label: String { self == .bottomRight ? L10n.Corner.bottomRight : L10n.Corner.topRight }
 }
 
 @MainActor
@@ -51,7 +51,7 @@ struct PopupView: View {
                     Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                .help("Fechar")
+                .help(L10n.Popup.close)
             }
 
             bottom
@@ -64,18 +64,24 @@ struct PopupView: View {
 
     private var title: String {
         switch state.phase {
-        case .found: return "Novo \(state.device.kind.label.lowercased()) encontrado"
-        case .pairing, .passkey: return "Conectando…"
-        case .success: return "Conectado"
-        case .failure: return "Não foi possível conectar"
+        case .found:
+            switch state.device.kind {
+            case .keyboard: return L10n.Popup.foundKeyboard
+            case .mouse: return L10n.Popup.foundMouse
+            case .combo: return L10n.Popup.foundCombo
+            case .input: return L10n.Popup.foundInput
+            }
+        case .pairing, .passkey: return L10n.Popup.connecting
+        case .success: return L10n.Popup.connected
+        case .failure: return L10n.Popup.couldNotConnect
         }
     }
 
     private var detail: String? {
         switch state.phase {
-        case .found: return state.device.rssiKnown ? "Sinal \(state.device.rssi) dBm · Bluetooth" : "Bluetooth"
+        case .found: return state.device.rssiKnown ? L10n.Popup.signal(state.device.rssi) : L10n.Popup.bluetooth
         case .failure(let msg): return msg
-        case .success: return "Pronto para usar."
+        case .success: return L10n.Popup.readyToUse
         default: return nil
         }
     }
@@ -84,40 +90,40 @@ struct PopupView: View {
         switch state.phase {
         case .found:
             HStack {
-                Menu("Ignorar") {
-                    Button("Ignorar por 10 minutos", action: actions.ignore)
-                    Button("Nunca mostrar para este", action: actions.never)
+                Menu(L10n.Popup.ignore) {
+                    Button(L10n.Popup.ignore10Min, action: actions.ignore)
+                    Button(L10n.Popup.neverShow, action: actions.never)
                 } primaryAction: { actions.ignore() }
                 .menuStyle(.borderlessButton)
                 .fixedSize()
                 Spacer()
-                Button("Conectar", action: actions.connect)
+                Button(L10n.Popup.connect, action: actions.connect)
                     .buttonStyle(PrimaryButtonStyle())
             }
         case .pairing:
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text("Pareando, mantenha o dispositivo por perto").font(.callout).foregroundStyle(.secondary)
+                Text(L10n.Popup.pairingHint).font(.callout).foregroundStyle(.secondary)
             }
         case .passkey(let code):
             HStack {
-                Text("Digite no teclado e aperte Enter:").font(.callout)
+                Text(L10n.Popup.typePasskey).font(.callout)
                 Spacer()
                 Text(code).font(.system(.title2, design: .monospaced).weight(.semibold))
             }
         case .success:
-            Label("Dispositivo pareado", systemImage: "checkmark.circle.fill")
+            Label(L10n.Popup.paired, systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green).font(.callout)
         case .failure:
             HStack {
-                Button("Abrir Ajustes de Bluetooth") {
+                Button(L10n.Popup.openBluetoothSettings) {
                     if let url = URL(string: "x-apple.systempreferences:com.apple.BluetoothSettings") {
                         NSWorkspace.shared.open(url)
                     }
                     actions.close()
                 }
                 Spacer()
-                Button("Tentar de novo", action: actions.connect).buttonStyle(PrimaryButtonStyle())
+                Button(L10n.Popup.tryAgain, action: actions.connect).buttonStyle(PrimaryButtonStyle())
             }
         }
     }

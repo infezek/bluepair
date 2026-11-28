@@ -1,0 +1,2 @@
+/* English is the default: every string's English text is the `defaultValue` in Sources/BluePair/L10n.swift.
+   This file is intentionally empty; it only marks English as a supported localization of the bundle. */
