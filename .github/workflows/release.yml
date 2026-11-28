@@ -1,23 +1,33 @@
 name: Release
 
-# Push a tag like v1.2.0 to build BluePair-1.2.0.dmg and publish it as a GitHub Release.
+# Automatic: every push to main computes the next version from Conventional Commits
+# (feat -> minor, fix/perf -> patch, ! or BREAKING CHANGE -> major), tags it, builds
+# BluePair-X.Y.Z.dmg and publishes a GitHub Release. Pushes with only chore/docs/ci
+# commits do not release.
+# Manual: Actions -> Release -> Run workflow with an explicit version.
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version without the leading v (e.g. 1.2.0). Creates tag v<version>."
+        description: "Version without the leading v (e.g. 1.2.0)"
         required: true
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need full history + tags to compute the version
 
       - name: Resolve version
         id: v
@@ -25,21 +35,31 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             VERSION="${{ inputs.version }}"
           else
-            VERSION="${GITHUB_REF_NAME#v}"
+            VERSION=$(./scripts/next-version.sh)
+          fi
+          if [[ -z "$VERSION" ]]; then
+            echo "No feat/fix/breaking commits since last release; skipping."
+            exit 0
           fi
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Invalid version: $VERSION (expected X.Y.Z)"; exit 1
           fi
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "Tag v$VERSION already exists"; exit 1
+          fi
+          echo "Releasing $VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build DMG
+        if: steps.v.outputs.version != ''
         env:
           APP_VERSION: ${{ steps.v.outputs.version }}
           APP_BUILD: ${{ github.run_number }}
         run: ./make-dmg.sh
 
-      - name: Publish GitHub Release
+      - name: Tag and publish GitHub Release
+        if: steps.v.outputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

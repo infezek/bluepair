@@ -4,8 +4,8 @@ Modelo: **GitHub Flow + tags semânticas**. Uma única branch longa (`main`), se
 
 ```
 main ──●──────●──────────●────────●──▶
-        \    /  \       /         │
-  feat/x ●──●    fix/y ●          tag v1.1.0 → pipeline gera o .dmg
+        \    /  \       /
+  feat/x ●──●    fix/y ●          cada merge → pipeline calcula versão, cria tag + .dmg
 ```
 
 ## Branches
@@ -47,23 +47,28 @@ git push -u origin feat/minha-mudanca
 gh pr create --fill
 ```
 
-## Gerar uma release
+## Releases (automáticas)
 
-Versão no formato `X.Y.Z` ([SemVer](https://semver.org/lang/pt-BR/)). A versão do app vem da tag; não precisa editar o `Info.plist`.
+Não é preciso criar tag na mão. A cada push/merge na `main`, o workflow **Release** (`.github/workflows/release.yml`):
 
-```bash
-git switch main && git pull
-git tag v1.1.0
-git push origin v1.1.0
-```
+1. lê os commits desde a última tag `vX.Y.Z` (`scripts/next-version.sh`) e decide a próxima versão:
 
-O workflow **Release** (`.github/workflows/release.yml`) então:
-1. compila o app em um runner macOS,
-2. grava a versão `1.1.0` e o build number (`run_number`) no `Info.plist` do app gerado,
-3. gera `BluePair-1.1.0.dmg` e `BluePair-1.1.0.dmg.sha256`,
-4. cria a GitHub Release `v1.1.0` com os dois arquivos e notas geradas a partir dos PRs.
+   | Commits desde a última release            | Exemplo         | Versão         |
+   |-------------------------------------------|-----------------|----------------|
+   | algum `feat!:`, `fix!:` ou `BREAKING CHANGE` | `feat!: ...`  | 1.4.2 → **2.0.0** |
+   | algum `feat:`                             | `feat: ...`     | 1.4.2 → **1.5.0** |
+   | algum `fix:` ou `perf:`                   | `fix: ...`      | 1.4.2 → **1.4.3** |
+   | só `chore`/`docs`/`ci`/`test`/`refactor`  | `docs: ...`     | sem release    |
 
-Alternativa sem terminal: GitHub → **Actions → Release → Run workflow**, informando a versão (ex.: `1.1.0`); a tag é criada pela própria release.
+2. grava a versão e o build number (`run_number`) no `Info.plist` do app gerado (o do repositório não muda),
+3. gera `BluePair-X.Y.Z.dmg` e `BluePair-X.Y.Z.dmg.sha256`,
+4. cria a tag `vX.Y.Z` e a GitHub Release com os arquivos e notas geradas a partir dos PRs.
+
+Como o merge é **squash**, a mensagem do commit na `main` é o **título do PR**. Então o título do PR precisa seguir Conventional Commits (`feat: ...`, `fix: ...`), porque é ele que define a versão.
+
+Para conferir localmente qual seria a próxima versão: `./scripts/next-version.sh` (sem saída = sem release).
+
+Versão forçada (exceção): GitHub → **Actions → Release → Run workflow**, informando a versão (ex.: `1.2.0`).
 
 Para instalar a versão gerada, siga [docs/INSTALL.md](docs/INSTALL.md).
 

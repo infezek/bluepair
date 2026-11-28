@@ -23,8 +23,9 @@ App de barra de menus para macOS que encontra mouses e teclados Bluetooth por pe
 ```
 Sources/BluePair/   código Swift (SwiftUI, CoreBluetooth, IOBluetooth)
 Resources/          Info.plist e ícone
+scripts/            next-version.sh (calcula a próxima versão pelos commits)
 Icon/               fonte do ícone e script que gera o .icns
-.github/workflows/  CI (build em todo PR) e Release (gera o .dmg a cada tag)
+.github/workflows/  CI (build em todo PR) e Release (versão + .dmg automáticos a cada merge na main)
 ```
 
 Logs de execução: `~/Library/Logs/BluePair.log`.
