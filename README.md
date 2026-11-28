@@ -49,11 +49,11 @@ BluePair lives in the **menu bar** (antenna icon, no Dock icon).
 | Permission    | When it's requested                                  | Why                                              |
 |---------------|------------------------------------------------------|--------------------------------------------------|
 | Bluetooth     | First launch → click **Allow**                       | Scan for and connect to mice/keyboards           |
-| Accessibility | Menu → **Ativar conexão com 1 clique…** (enable one-click pairing) | Automatically accept the macOS pairing alert |
+| Accessibility | Menu → **Enable one-click connect…**               | Automatically accept the macOS pairing alert     |
 
 Accessibility is optional. Without it, BluePair still works, but you click the system's pairing alert yourself.
 
-Turn on **Abrir ao iniciar sessão** (open at login) in the menu to start BluePair with your Mac.
+Turn on **Open at login** in the menu to start BluePair with your Mac.
 
 ---
 
@@ -61,26 +61,24 @@ Turn on **Abrir ao iniciar sessão** (open at login) in the menu to start BluePa
 
 1. Put your mouse or keyboard in **pairing mode** (usually hold the Bluetooth/pair button until the LED blinks).
 2. A card shows up in the corner of the screen with the device name, type and signal strength.
-3. Click **Conectar** (Connect).
+3. Click **Connect**.
    - **Mouse:** done.
    - **Keyboard:** type the code shown on the card into the keyboard and press **Enter**.
-4. If you don't want that device: **Ignorar por 10 minutos** (snooze 10 min) or **Nunca mostrar para este** (never show again).
-
-> The interface is currently in Portuguese.
+4. If you don't want that device: **Ignore for 10 minutes** or **Never show for this one**.
 
 ### Menu options
 
 | Option                                   | What it does                                                         |
 |------------------------------------------|----------------------------------------------------------------------|
-| Procurar dispositivos                    | Scanning on/off                                                      |
-| Vistos agora                             | Devices seen recently; click one to connect even if it was snoozed   |
-| Alcance                                  | How close a device must be to show the card: near (-60 dBm), normal (-70), far (-85) |
-| Posição do aviso                         | Screen corner where the card appears                                 |
-| Ativar conexão com 1 clique…             | Grants Accessibility so the system alert is accepted automatically   |
-| Incluir Bluetooth clássico               | Also look for older (non-BLE) Bluetooth devices                      |
-| Abrir ao iniciar sessão                  | Launch at login                                                      |
-| Mostrar aviso de teste                   | Shows a sample card                                                  |
-| Limpar dispositivos ignorados            | Forgets "never show" choices                                         |
+| Search for devices                       | Scanning on/off                                                      |
+| Seen now                                 | Devices seen recently; click one to connect even if it was snoozed   |
+| Range                                    | How close a device must be to show the card: very close (-60 dBm), normal (-70), far (-85) |
+| Popup position                           | Screen corner where the card appears                                 |
+| Enable one-click connect…                | Grants Accessibility so the system alert is accepted automatically   |
+| Include classic Bluetooth                | Also look for older (non-BLE) Bluetooth devices                      |
+| Open at login                            | Launch at login                                                      |
+| Show test popup                          | Shows a sample card                                                  |
+| Clear ignored devices                    | Forgets "never show" choices                                         |
 
 ---
 
@@ -92,6 +90,17 @@ Turn on **Abrir ao iniciar sessão** (open at login) in the menu to start BluePa
 - **Popup:** a floating, non-activating panel (it doesn't steal focus from what you're typing). It closes by itself if the device stops advertising.
 
 Logs: `~/Library/Logs/BluePair.log`.
+
+### Languages
+
+The app follows the macOS language (**System Settings → General → Language & Region**). Available: **English** (default) and **Portuguese**. Any other system language falls back to English.
+
+To add a language, e.g. Spanish:
+1. Copy `Resources/pt.lproj/` to `Resources/es.lproj/` and translate the values (keep the keys and the `%d`/`%@` placeholders).
+2. Add `es` to `CFBundleLocalizations` in `Resources/Info.plist`.
+3. Run `./scripts/check-l10n.sh`. It fails if a key is missing or stale, or if a placeholder doesn't match. CI runs the same check.
+
+New strings go in `Sources/BluePair/L10n.swift` (key + English default), then in every `*.lproj/Localizable.strings` except English.
 
 > BluePair uses private CoreBluetooth APIs (the pairing agent) that Apple could change in a future macOS release. That's one reason it's distributed outside the App Store.
 
@@ -122,9 +131,10 @@ Sources/BluePair/
   AlertAccepter.swift   auto-accepts the system pairing alert (Accessibility API) + file log
   Popup.swift           floating corner card
   Device.swift          device model and type detection
-Resources/              Info.plist, AppIcon.icns
+  L10n.swift            all UI strings (keys + English defaults)
+Resources/              Info.plist, AppIcon.icns, <lang>.lproj translations
 Icon/                   icon source + generator script
-scripts/                next-version.sh (semver from commits)
+scripts/                next-version.sh (semver from commits), check-l10n.sh (translation check)
 install.sh              one-line installer/updater
 .github/workflows/      CI and automatic releases
 ```
@@ -159,6 +169,6 @@ If you enabled launch at login, turn it off in the menu first (or remove it in *
 
 ## Troubleshooting
 
-- **No device shows up:** make sure the device is in pairing mode and the Mac's Bluetooth is on. Try **Alcance → Longe** (far). For older devices, enable **Incluir Bluetooth clássico**.
+- **No device shows up:** make sure the device is in pairing mode and the Mac's Bluetooth is on. Try **Range → Far**. For older devices, enable **Include classic Bluetooth**.
 - **Stopped working after an update:** releases are signed ad-hoc, so macOS may treat each version as a new app. Re-enable BluePair under **Privacy & Security → Bluetooth** and **Accessibility**. In Accessibility, remove it with **−** and enable it again from the menu.
 - **Logs:** `open -a Console ~/Library/Logs/BluePair.log`

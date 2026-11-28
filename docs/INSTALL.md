@@ -105,4 +105,4 @@ Requer Xcode Command Line Tools (`xcode-select --install`). Compilado localmente
 ## Problemas
 
 - **Nenhum dispositivo aparece:** coloque o mouse/teclado em modo de pareamento e confira se o Bluetooth do Mac está ligado.
-- **Logs:** `~/Library/Logs/BluePair.log` — abra com `open -a Console ~/Library/Logs/BluePair.log`.
+- **Logs:** `~/Library/Logs/BluePair.log`, abra com `open -a Console ~/Library/Logs/BluePair.log`.

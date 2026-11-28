@@ -1,0 +1,72 @@
+/* BluePair: Portuguese (pt / pt-BR). Keys and English defaults live in Sources/BluePair/L10n.swift. */
+
+/* Menu */
+"menu.scan" = "Procurar dispositivos";
+"menu.noneSeen" = "Nenhum mouse ou teclado visto ainda";
+"menu.seenNow" = "Vistos agora (clique para conectar)";
+"menu.range" = "Alcance";
+"menu.popupPosition" = "Posição do aviso";
+"menu.oneClickActive" = "Conexão com 1 clique ativa";
+"menu.enableOneClick" = "Ativar conexão com 1 clique…";
+"menu.includeClassic" = "Incluir Bluetooth clássico";
+"menu.launchAtLogin" = "Abrir ao iniciar sessão";
+"menu.showTest" = "Mostrar aviso de teste";
+"menu.clearIgnored" = "Limpar dispositivos ignorados";
+"menu.quit" = "Sair do BluePair";
+"menu.deviceRow" = "%@  ·  %d dBm";
+
+/* Status */
+"status.searching" = "Procurando mouses e teclados…";
+"status.paused" = "Busca pausada";
+"status.starting" = "Bluetooth: iniciando…";
+"status.poweredOff" = "Bluetooth: desligado";
+"status.unauthorized" = "Bluetooth: sem permissão";
+"status.unsupported" = "Bluetooth: não suportado";
+
+/* Range / corner */
+"range.near" = "Bem perto (-60 dBm)";
+"range.normal" = "Normal (-70 dBm)";
+"range.far" = "Longe (-85 dBm)";
+"corner.bottomRight" = "Canto inferior direito";
+"corner.topRight" = "Canto superior direito";
+
+/* Device kinds */
+"kind.keyboard" = "Teclado";
+"kind.mouse" = "Mouse";
+"kind.combo" = "Teclado e mouse";
+"kind.input" = "Dispositivo de entrada";
+"device.unnamed.keyboard" = "Teclado sem nome";
+"device.unnamed.mouse" = "Mouse sem nome";
+"device.unnamed.combo" = "Teclado e mouse sem nome";
+"device.unnamed.input" = "Dispositivo de entrada sem nome";
+"device.testMouse" = "Mouse de teste";
+
+/* Popup */
+"popup.found.keyboard" = "Novo teclado encontrado";
+"popup.found.mouse" = "Novo mouse encontrado";
+"popup.found.combo" = "Novo teclado e mouse encontrado";
+"popup.found.input" = "Novo dispositivo de entrada encontrado";
+"popup.connecting" = "Conectando…";
+"popup.connected" = "Conectado";
+"popup.couldNotConnect" = "Não foi possível conectar";
+"popup.bluetooth" = "Bluetooth";
+"popup.signal" = "Sinal %d dBm · Bluetooth";
+"popup.readyToUse" = "Pronto para usar.";
+"popup.close" = "Fechar";
+"popup.ignore" = "Ignorar";
+"popup.ignore10Min" = "Ignorar por 10 minutos";
+"popup.neverShow" = "Nunca mostrar para este";
+"popup.connect" = "Conectar";
+"popup.pairingHint" = "Pareando, mantenha o dispositivo por perto";
+"popup.typePasskey" = "Digite no teclado e aperte Enter:";
+"popup.paired" = "Dispositivo pareado";
+"popup.openBluetoothSettings" = "Abrir Ajustes de Bluetooth";
+"popup.tryAgain" = "Tentar de novo";
+
+/* Errors */
+"error.busy" = "Já existe um pareamento em andamento.";
+"error.notFound" = "O dispositivo não está mais visível.";
+"error.timeout" = "Tempo esgotado. Coloque o dispositivo em modo de pareamento de novo.";
+"error.connectFailed" = "Não foi possível conectar.";
+"error.disconnected" = "O dispositivo desconectou durante o pareamento.";
+"error.failed" = "Pareamento falhou (0x%08x).";

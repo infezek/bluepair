@@ -93,6 +93,17 @@ Ligue **Abrir ao iniciar sessão** no menu para o BluePair iniciar junto com o M
 
 Logs: `~/Library/Logs/BluePair.log`.
 
+### Idiomas
+
+O app segue o idioma do macOS (**Ajustes do Sistema → Geral → Idioma e Região**). Disponíveis: **inglês** (padrão) e **português**. Qualquer outro idioma do sistema usa o inglês.
+
+Para adicionar um idioma, por exemplo espanhol:
+1. Copie `Resources/pt.lproj/` para `Resources/es.lproj/` e traduza os valores (mantenha as chaves e os marcadores `%d`/`%@`).
+2. Adicione `es` em `CFBundleLocalizations` no `Resources/Info.plist`.
+3. Rode `./scripts/check-l10n.sh`. Ele falha se faltar chave, sobrar chave antiga ou um marcador não bater. O CI roda a mesma verificação.
+
+Textos novos entram no `Sources/BluePair/L10n.swift` (chave + padrão em inglês) e depois em todos os `*.lproj/Localizable.strings`, exceto o inglês.
+
 > O BluePair usa APIs privadas do CoreBluetooth (o agente de pareamento), que a Apple pode mudar numa versão futura do macOS. Esse é um dos motivos de ele ser distribuído fora da App Store.
 
 ---
@@ -122,9 +133,10 @@ Sources/BluePair/
   AlertAccepter.swift   aceita o alerta de pareamento do sistema (API de Acessibilidade) + log
   Popup.swift           aviso flutuante no canto da tela
   Device.swift          modelo do dispositivo e detecção do tipo
-Resources/              Info.plist, AppIcon.icns
+  L10n.swift            todos os textos da interface (chaves + padrão em inglês)
+Resources/              Info.plist, AppIcon.icns, traduções <idioma>.lproj
 Icon/                   fonte do ícone + script gerador
-scripts/                next-version.sh (versão semântica a partir dos commits)
+scripts/                next-version.sh (versão semântica a partir dos commits), check-l10n.sh (verificação das traduções)
 install.sh              instalador/atualizador de 1 comando
 .github/workflows/      CI e releases automáticas
 ```

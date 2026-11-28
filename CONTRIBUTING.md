@@ -23,6 +23,10 @@ Regras:
 - Merge por **squash**, para a `main` ficar com um commit por mudança.
 - Apague a branch depois do merge.
 
+## Textos e traduções
+
+Nunca escreva texto de interface direto no código. Adicione a chave em `Sources/BluePair/L10n.swift` (com o texto em inglês como `defaultValue`) e a tradução em `Resources/pt.lproj/Localizable.strings`. O CI roda `./scripts/check-l10n.sh` e falha se alguma tradução faltar.
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/pt-br/), mensagem em inglês ou português, no imperativo:

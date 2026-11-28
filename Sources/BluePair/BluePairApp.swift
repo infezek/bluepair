@@ -19,19 +19,19 @@ struct MenuContent: View {
 
     var body: some View {
         Text(model.statusText)
-        Toggle("Procurar dispositivos", isOn: $model.scanning)
+        Toggle(L10n.Menu.scan, isOn: $model.scanning)
 
         Divider()
 
         if model.recent.isEmpty {
-            Text("Nenhum mouse ou teclado visto ainda")
+            Text(L10n.Menu.noneSeen)
         } else {
-            Section("Vistos agora (clique para conectar)") {
+            Section(L10n.Menu.seenNow) {
                 ForEach(model.recent) { d in
                     Button {
                         model.offer(d)
                     } label: {
-                        Label("\(d.displayName)\(d.rssiKnown ? "  ·  \(d.rssi) dBm" : "")", systemImage: d.kind.icon)
+                        Label(d.rssiKnown ? L10n.Menu.deviceRow(d.displayName, rssi: d.rssi) : d.displayName, systemImage: d.kind.icon)
                     }
                 }
             }
@@ -39,25 +39,25 @@ struct MenuContent: View {
 
         Divider()
 
-        Picker("Alcance", selection: $model.range) {
+        Picker(L10n.Menu.range, selection: $model.range) {
             ForEach(RangeSetting.allCases) { Text($0.label).tag($0) }
         }
-        Picker("Posição do aviso", selection: $model.corner) {
+        Picker(L10n.Menu.popupPosition, selection: $model.corner) {
             ForEach(PopupCorner.allCases) { Text($0.label).tag($0) }
         }
         if model.oneClickEnabled {
-            Label("Conexão com 1 clique ativa", systemImage: "checkmark.circle")
+            Label(L10n.Menu.oneClickActive, systemImage: "checkmark.circle")
         } else {
-            Button("Ativar conexão com 1 clique…") { model.enableOneClick() }
+            Button(L10n.Menu.enableOneClick) { model.enableOneClick() }
         }
-        Toggle("Incluir Bluetooth clássico", isOn: $model.classicEnabled)
-        Toggle("Abrir ao iniciar sessão", isOn: $model.launchAtLogin)
-        Button("Mostrar aviso de teste") { model.showTest() }
-        Button("Limpar dispositivos ignorados") { model.clearIgnored() }
+        Toggle(L10n.Menu.includeClassic, isOn: $model.classicEnabled)
+        Toggle(L10n.Menu.launchAtLogin, isOn: $model.launchAtLogin)
+        Button(L10n.Menu.showTest) { model.showTest() }
+        Button(L10n.Menu.clearIgnored) { model.clearIgnored() }
 
         Divider()
 
-        Button("Sair do BluePair") { NSApplication.shared.terminate(nil) }
+        Button(L10n.Menu.quit) { NSApplication.shared.terminate(nil) }
             .keyboardShortcut("q")
     }
 }
